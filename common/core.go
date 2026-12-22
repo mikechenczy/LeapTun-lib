@@ -19,9 +19,6 @@ import (
 	"golang.zx2c4.com/wireguard/tun"
 )
 
-const tunPacketOffset = 14
-const maxLimit = 1 << 23
-
 type packet struct {
 	dstIP string
 	data  []byte

@@ -2,10 +2,6 @@ package common
 
 import (
 	"encoding/json"
-	"log"
-	"os"
-
-	"github.com/joho/godotenv"
 )
 
 var (
@@ -13,20 +9,15 @@ var (
 )
 
 const (
-	Version = "v1.7"
-	Website = "https://tun.mjczy.top/"
-	Source  = "https://github.com/mikechenczy/LeapTun"
+	Version         = "v1.7"
+	Website         = "https://tun.mjczy.top/"
+	Source          = "https://github.com/mikechenczy/LeapTun"
+	tunPacketOffset = 14
+	maxLimit        = 1 << 23
+	//maxLimit = 2147483647
 )
 
 type Message struct {
 	Type string          `json:"type"`
 	Data json.RawMessage `json:"data"`
-}
-
-func init() {
-	if err := godotenv.Load(); err != nil {
-		log.Println("Warning: .env file not found, using system environment variables")
-	}
-
-	Server = os.Getenv("Server")
 }
